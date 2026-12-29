@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-UUID="whitesur-titlebar-for-qq@zzxxchen.github.io"
+UUID="whitesur-titlebar@zzxxchen.github.io"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT_DIR="${1:-$SRC_DIR/dist}"
 
@@ -24,6 +24,7 @@ cp -a -- \
     "$SRC_DIR/extension.js" \
     "$SRC_DIR/stylesheet.css" \
     "$SRC_DIR/prefs.js" \
+    "$SRC_DIR/lib" \
     "$SRC_DIR/schemas" \
     "$SRC_DIR/assets" \
     "$SRC_DIR/LICENSE" \
@@ -44,6 +45,7 @@ rm -f -- "$ZIP"
         extension.js \
         stylesheet.css \
         prefs.js \
+        lib \
         schemas \
         assets \
         LICENSE \

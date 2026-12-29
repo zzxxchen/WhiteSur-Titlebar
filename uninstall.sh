@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-UUID="whitesur-titlebar-for-qq@zzxxchen.github.io"
+UUID="whitesur-titlebar@zzxxchen.github.io"
 OLD_UUIDS=(
     "qq-whitesur-lights@snail"
     "qq-whitesur-lights@zzxxchen.github.io"
     "whitesur-traffic-lights-for-qq@zzxxchen.github.io"
+    "whitesur-titlebar-for-qq@zzxxchen.github.io"
+    "whitesur-titlebar-for-opencode@zzxxchen.github.io"
 )
 
 warn() {
@@ -108,4 +110,4 @@ done
 
 echo "已移除 $UUID"
 echo "扩展设置仍保留在 dconf 中；如需彻底清理："
-echo "  dconf reset -f /org/gnome/shell/extensions/qq-whitesur-lights/"
+echo "  dconf reset -f /org/gnome/shell/extensions/whitesur-titlebar/"

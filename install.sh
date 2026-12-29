@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-UUID="whitesur-titlebar-for-qq@zzxxchen.github.io"
+UUID="whitesur-titlebar@zzxxchen.github.io"
+NEW_SCHEMA="org.gnome.shell.extensions.whitesur-titlebar"
 OLD_UUIDS=(
     "qq-whitesur-lights@snail"
     "qq-whitesur-lights@zzxxchen.github.io"
     "whitesur-traffic-lights-for-qq@zzxxchen.github.io"
+    "whitesur-titlebar-for-qq@zzxxchen.github.io"
+    "whitesur-titlebar-for-opencode@zzxxchen.github.io"
 )
+OLD_QQ_DIR=""
+OLD_OPENCODE_DIR=""
+HAD_DEST=0
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [[ -n "${HOME:-}" ]] || {
     printf '错误: HOME 环境变量未设置\n' >&2
@@ -15,6 +21,15 @@ SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 EXT_ROOT="$DATA_HOME/gnome-shell/extensions"
 DEST_DIR="$EXT_ROOT/$UUID"
+if [[ -e "$DEST_DIR" ]]; then
+    HAD_DEST=1
+fi
+if [[ -e "$EXT_ROOT/whitesur-titlebar-for-qq@zzxxchen.github.io" ]]; then
+    OLD_QQ_DIR="$EXT_ROOT/whitesur-titlebar-for-qq@zzxxchen.github.io"
+fi
+if [[ -e "$EXT_ROOT/whitesur-titlebar-for-opencode@zzxxchen.github.io" ]]; then
+    OLD_OPENCODE_DIR="$EXT_ROOT/whitesur-titlebar-for-opencode@zzxxchen.github.io"
+fi
 STAGING_DIR=""
 BACKUP_DIR=""
 ENABLED_UPDATED=1
@@ -87,6 +102,7 @@ cp -a -- \
     "$SRC_DIR/extension.js" \
     "$SRC_DIR/stylesheet.css" \
     "$SRC_DIR/prefs.js" \
+    "$SRC_DIR/lib" \
     "$SRC_DIR/schemas" \
     "$SRC_DIR/assets" \
     "$SRC_DIR/LICENSE" \
@@ -105,6 +121,52 @@ if ! mv -- "$STAGING_DIR" "$DEST_DIR"; then
     die "无法写入扩展目录: $DEST_DIR"
 fi
 STAGING_DIR=""
+
+# Copy user settings from the previous QQ / OpenCode extensions into the new
+# schema path once, on the first install of the renamed extension. Later
+# reinstalls keep whatever the user has changed in the new settings.
+migrate_old_setting() {
+    local old_dir="$1"
+    local old_schema="$2"
+    local old_key="$3"
+    local old_path="$4"
+    local new_key="$5"
+    local value=""
+
+    if [[ -n "$old_dir" && -f "$old_dir/schemas/gschemas.compiled" ]]; then
+        value="$(gsettings --schemadir "$old_dir/schemas" \
+            get "$old_schema" "$old_key" 2>/dev/null || true)"
+    fi
+    if [[ -z "$value" ]] && command -v dconf >/dev/null 2>&1; then
+        value="$(dconf read "$old_path" 2>/dev/null || true)"
+    fi
+    [[ -n "$value" ]] || return 0
+
+    if command -v gsettings >/dev/null 2>&1; then
+        if ! gsettings --schemadir "$DEST_DIR/schemas" \
+            set "$NEW_SCHEMA" "$new_key" "$value" >/dev/null 2>&1; then
+            warn "未能迁移旧设置 $old_path，将使用默认值"
+        fi
+    fi
+}
+
+if [[ "$HAD_DEST" -eq 0 ]]; then
+    migrate_old_setting "$OLD_QQ_DIR" \
+        "org.gnome.shell.extensions.qq-whitesur-lights" \
+        "window-classes" \
+        "/org/gnome/shell/extensions/qq-whitesur-lights/window-classes" \
+        "window-classes"
+    migrate_old_setting "$OLD_QQ_DIR" \
+        "org.gnome.shell.extensions.qq-whitesur-lights" \
+        "controls-position" \
+        "/org/gnome/shell/extensions/qq-whitesur-lights/controls-position" \
+        "controls-position"
+    migrate_old_setting "$OLD_OPENCODE_DIR" \
+        "org.gnome.shell.extensions.opencode-whitesur-lights" \
+        "window-classes" \
+        "/org/gnome/shell/extensions/opencode-whitesur-lights/window-classes" \
+        "opencode-window-classes"
+fi
 
 # Disable legacy UUIDs only after the new files are in place, so a failed
 # copy or schema build cannot change their enabled state. Record which ones

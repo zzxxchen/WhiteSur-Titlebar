@@ -97,7 +97,7 @@
 }
 
 /* Small background-colored patches over QQ's native minimize and close
- * glyphs. extension.js fills the color from the surrounding gradient at
+ * glyphs. lib/qq.js fills the color from the surrounding gradient at
  * runtime. */
 .qq-wsl-about-cover {
     background-color: transparent;
@@ -275,4 +275,153 @@
 .qq-wsl-dark.qq-wsl-inactive.qq-wsl-inactive-medium.qq-wsl-maximized .qq-wsl-max:hover .qq-wsl-icon,
 .qq-wsl-dark.qq-wsl-inactive.qq-wsl-inactive-medium.qq-wsl-maximized .qq-wsl-max:active .qq-wsl-icon {
     background-image: url("./assets/svg-max-is-maximized-dark-medium-nonfocused-hover.svg");
+}
+
+/* OpenCode overlay: draws the WhiteSur traffic-light dots and their
+ * hover/focus states on the right-side overlay. The titlebar itself is
+ * handled by the window shader in lib/opencode.js. */
+
+.oc-wsl-overlay,
+.oc-wsl-input {
+    background-color: transparent;
+}
+
+/* 24px hit area; the 16px dot is left-aligned inside it. */
+.oc-wsl-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.oc-wsl-button:hover,
+.oc-wsl-button:active,
+.oc-wsl-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.oc-wsl-icon {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.oc-wsl-input-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.oc-wsl-input-button:hover,
+.oc-wsl-input-button:active,
+.oc-wsl-input-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Focused window: colored buttons. */
+.oc-wsl-min .oc-wsl-icon {
+    background-image: url("./assets/svg-min.svg");
+}
+
+.oc-wsl-min:hover .oc-wsl-icon {
+    background-image: url("./assets/svg-min-hover.svg");
+}
+
+.oc-wsl-min:active .oc-wsl-icon {
+    background-image: url("./assets/svg-min-active.svg");
+}
+
+.oc-wsl-max .oc-wsl-icon {
+    background-image: url("./assets/svg-max.svg");
+}
+
+.oc-wsl-max:hover .oc-wsl-icon {
+    background-image: url("./assets/svg-max-hover.svg");
+}
+
+.oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-max-active.svg");
+}
+
+.oc-wsl-maximized .oc-wsl-max:hover .oc-wsl-icon {
+    background-image: url("./assets/svg-unmax-hover.svg");
+}
+
+.oc-wsl-maximized .oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-unmax-active.svg");
+}
+
+.oc-wsl-close .oc-wsl-icon {
+    background-image: url("./assets/svg-close.svg");
+}
+
+.oc-wsl-close:hover .oc-wsl-icon {
+    background-image: url("./assets/svg-close-hover.svg");
+}
+
+.oc-wsl-close:active .oc-wsl-icon {
+    background-image: url("./assets/svg-close-active.svg");
+}
+
+/* Unfocused window: grayscale buttons. */
+.oc-wsl-inactive .oc-wsl-min .oc-wsl-icon,
+.oc-wsl-inactive .oc-wsl-max .oc-wsl-icon,
+.oc-wsl-inactive .oc-wsl-close .oc-wsl-icon {
+    background-image: url("./assets/svg-generic-nonfocused.svg");
+}
+
+.oc-wsl-inactive .oc-wsl-min:hover .oc-wsl-icon,
+.oc-wsl-inactive .oc-wsl-min:active .oc-wsl-icon {
+    background-image: url("./assets/svg-min-nonfocused-hover.svg");
+}
+
+.oc-wsl-inactive .oc-wsl-max:hover .oc-wsl-icon,
+.oc-wsl-inactive .oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-max-nonfocused-hover.svg");
+}
+
+.oc-wsl-inactive .oc-wsl-close:hover .oc-wsl-icon,
+.oc-wsl-inactive .oc-wsl-close:active .oc-wsl-icon {
+    background-image: url("./assets/svg-close-nonfocused-hover.svg");
+}
+
+.oc-wsl-inactive.oc-wsl-maximized .oc-wsl-max:hover .oc-wsl-icon,
+.oc-wsl-inactive.oc-wsl-maximized .oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-nonfocused-hover.svg");
+}
+
+/* Unfocused dark window. */
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-min .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-max .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-close .oc-wsl-icon {
+    background-image: url("./assets/svg-generic-dark-nonfocused.svg");
+}
+
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-min:hover .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-min:active .oc-wsl-icon {
+    background-image: url("./assets/svg-min-dark-nonfocused-hover.svg");
+}
+
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-max:hover .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-max-dark-nonfocused-hover.svg");
+}
+
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-close:hover .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive .oc-wsl-close:active .oc-wsl-icon {
+    background-image: url("./assets/svg-close-dark-nonfocused-hover.svg");
+}
+
+.oc-wsl-dark.oc-wsl-inactive.oc-wsl-maximized .oc-wsl-max:hover .oc-wsl-icon,
+.oc-wsl-dark.oc-wsl-inactive.oc-wsl-maximized .oc-wsl-max:active .oc-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
 }

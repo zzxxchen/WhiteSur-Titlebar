@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.whitesur-titlebar"
+          path="/org/gnome/shell/extensions/whitesur-titlebar/">
+    <key name="qq-enabled" type="b">
+      <default>true</default>
+      <summary>启用 QQ 交通灯按钮</summary>
+      <description>是否在匹配的 QQ 窗口中显示 WhiteSur 标题栏交通灯按钮。</description>
+    </key>
+    <key name="opencode-enabled" type="b">
+      <default>true</default>
+      <summary>启用 OpenCode 交通灯按钮</summary>
+      <description>是否在匹配的 OpenCode 窗口中显示 WhiteSur 标题栏交通灯按钮。</description>
+    </key>
+    <key name="window-classes" type="s">
+      <default>'QQ,linuxqq'</default>
+      <summary>QQ 窗口类名</summary>
+      <description>逗号分隔的 QQ 窗口类名，不区分大小写。留空则匹配所有包含 qq 的窗口。</description>
+    </key>
+    <key name="controls-position" type="s">
+      <default>'left'</default>
+      <choices>
+        <choice value="left"/>
+        <choice value="right"/>
+      </choices>
+      <summary>QQ 交通灯位置</summary>
+      <description>选择 QQ 窗口的交通灯按钮位于左侧还是右侧，默认左侧。OpenCode 始终固定在右侧。</description>
+    </key>
+    <key name="opencode-window-classes" type="s">
+      <default>'ai.opencode.desktop,opencode'</default>
+      <summary>OpenCode 窗口类名</summary>
+      <description>逗号分隔的 OpenCode 窗口类名，不区分大小写。默认 ai.opencode.desktop,opencode；可加入 .beta 或 .dev 等变体。留空则匹配所有包含 opencode 或 ai.opencode 的窗口。</description>
+    </key>
+  </schema>
+</schemalist>
