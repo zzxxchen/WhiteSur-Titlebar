@@ -583,3 +583,162 @@
 .eud-wsl-dark.eud-wsl-inactive.eud-wsl-maximized .eud-wsl-max:active .eud-wsl-icon {
     background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
 }
+
+/* Feishu overlay: masks the native right-side window controls (leaving the
+ * history/recent button intact) and draws the WhiteSur traffic lights.
+ * lib/feishu.js samples Feishu's titlebar locally to refine the mask color
+ * for both light and dark themes. */
+
+.fs-wsl-strip {
+    background-color: #ecedee;
+    border-radius: 0;
+}
+
+.fs-wsl-strip.fs-wsl-dark {
+    background-color: #1f2022;
+}
+
+.fs-wsl-input {
+    background-color: transparent;
+}
+
+/* 24px hit area; the 16px dot is left-aligned inside it. */
+.fs-wsl-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.fs-wsl-button:hover,
+.fs-wsl-button:active,
+.fs-wsl-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.fs-wsl-icon {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+
+.fs-wsl-input-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.fs-wsl-input-button:hover,
+.fs-wsl-input-button:active,
+.fs-wsl-input-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Focused window: colored buttons. */
+.fs-wsl-min .fs-wsl-icon {
+    background-image: url("./assets/svg-min.svg");
+}
+
+.fs-wsl-min:hover .fs-wsl-icon {
+    background-image: url("./assets/svg-min-hover.svg");
+}
+
+.fs-wsl-min:active .fs-wsl-icon {
+    background-image: url("./assets/svg-min-active.svg");
+}
+
+.fs-wsl-max .fs-wsl-icon {
+    background-image: url("./assets/svg-max.svg");
+}
+
+.fs-wsl-max:hover .fs-wsl-icon {
+    background-image: url("./assets/svg-max-hover.svg");
+}
+
+.fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-max-active.svg");
+}
+
+.fs-wsl-maximized .fs-wsl-max:hover .fs-wsl-icon {
+    background-image: url("./assets/svg-unmax-hover.svg");
+}
+
+.fs-wsl-maximized .fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-unmax-active.svg");
+}
+
+.fs-wsl-close .fs-wsl-icon {
+    background-image: url("./assets/svg-close.svg");
+}
+
+.fs-wsl-close:hover .fs-wsl-icon {
+    background-image: url("./assets/svg-close-hover.svg");
+}
+
+.fs-wsl-close:active .fs-wsl-icon {
+    background-image: url("./assets/svg-close-active.svg");
+}
+
+/* Unfocused window: grayscale buttons. */
+.fs-wsl-inactive .fs-wsl-min .fs-wsl-icon,
+.fs-wsl-inactive .fs-wsl-max .fs-wsl-icon,
+.fs-wsl-inactive .fs-wsl-close .fs-wsl-icon {
+    background-image: url("./assets/svg-generic-nonfocused.svg");
+}
+
+.fs-wsl-inactive .fs-wsl-min:hover .fs-wsl-icon,
+.fs-wsl-inactive .fs-wsl-min:active .fs-wsl-icon {
+    background-image: url("./assets/svg-min-nonfocused-hover.svg");
+}
+
+.fs-wsl-inactive .fs-wsl-max:hover .fs-wsl-icon,
+.fs-wsl-inactive .fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-max-nonfocused-hover.svg");
+}
+
+.fs-wsl-inactive .fs-wsl-close:hover .fs-wsl-icon,
+.fs-wsl-inactive .fs-wsl-close:active .fs-wsl-icon {
+    background-image: url("./assets/svg-close-nonfocused-hover.svg");
+}
+
+.fs-wsl-inactive.fs-wsl-maximized .fs-wsl-max:hover .fs-wsl-icon,
+.fs-wsl-inactive.fs-wsl-maximized .fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-nonfocused-hover.svg");
+}
+
+/* Unfocused dark window. */
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-min .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-max .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-close .fs-wsl-icon {
+    background-image: url("./assets/svg-generic-dark-nonfocused.svg");
+}
+
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-min:hover .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-min:active .fs-wsl-icon {
+    background-image: url("./assets/svg-min-dark-nonfocused-hover.svg");
+}
+
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-max:hover .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-max-dark-nonfocused-hover.svg");
+}
+
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-close:hover .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive .fs-wsl-close:active .fs-wsl-icon {
+    background-image: url("./assets/svg-close-dark-nonfocused-hover.svg");
+}
+
+.fs-wsl-dark.fs-wsl-inactive.fs-wsl-maximized .fs-wsl-max:hover .fs-wsl-icon,
+.fs-wsl-dark.fs-wsl-inactive.fs-wsl-maximized .fs-wsl-max:active .fs-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
+}

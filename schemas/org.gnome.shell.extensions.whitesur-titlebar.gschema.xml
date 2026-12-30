@@ -17,6 +17,11 @@
       <summary>启用 Eudic 交通灯按钮</summary>
       <description>是否在匹配的 Eudic 主窗口和设置窗口中显示 WhiteSur 标题栏交通灯按钮。</description>
     </key>
+    <key name="feishu-enabled" type="b">
+      <default>true</default>
+      <summary>启用飞书交通灯按钮</summary>
+      <description>是否在匹配的飞书窗口中显示 WhiteSur 标题栏交通灯按钮。</description>
+    </key>
     <key name="window-classes" type="s">
       <default>'QQ,linuxqq'</default>
       <summary>QQ 窗口类名</summary>
@@ -29,7 +34,7 @@
         <choice value="right"/>
       </choices>
       <summary>QQ 交通灯位置</summary>
-      <description>选择 QQ 窗口的交通灯按钮位于左侧还是右侧，默认左侧。OpenCode 和 Eudic 始终固定在右侧。</description>
+      <description>选择 QQ 窗口的交通灯按钮位于左侧还是右侧，默认左侧。OpenCode、Eudic 和飞书始终固定在右侧。</description>
     </key>
     <key name="opencode-window-classes" type="s">
       <default>'ai.opencode.desktop,opencode'</default>
@@ -40,6 +45,11 @@
       <default>'eudic'</default>
       <summary>Eudic 窗口类名</summary>
       <description>逗号分隔的 Eudic 窗口类名，不区分大小写。默认 eudic。留空则匹配所有包含 eudic 的窗口。</description>
+    </key>
+    <key name="feishu-window-classes" type="s">
+      <default>'bytedance-feishu'</default>
+      <summary>飞书窗口类名</summary>
+      <description>逗号分隔的飞书窗口类名，不区分大小写。默认 bytedance-feishu。留空则匹配所有包含 feishu 或 lark 的窗口。</description>
     </key>
   </schema>
 </schemalist>

@@ -183,6 +183,16 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
             resetSubtitle: '将 Eudic 窗口类名改回 eudic。',
         });
 
+        addWindowClassesGroup({
+            page: matchingPage,
+            groupTitle: '飞书',
+            enabledKey: 'feishu-enabled',
+            enabledSubtitle: '在匹配的飞书窗口上显示交通灯按钮。',
+            settingsKey: 'feishu-window-classes',
+            description: '只对匹配的飞书窗口生效，多个类名用英文逗号分隔。默认 bytedance-feishu。交通灯固定显示在右侧。',
+            resetSubtitle: '将飞书窗口类名改回 bytedance-feishu。',
+        });
+
         const positionPage = new Adw.PreferencesPage({
             title: '按钮位置',
             icon_name: 'preferences-desktop-appearance-symbolic',
@@ -191,7 +201,7 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
 
         const positionGroup = new Adw.PreferencesGroup({
             title: 'QQ 按钮位置',
-            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode 和 Eudic 固定显示在右侧。',
+            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode、Eudic 和飞书固定显示在右侧。',
         });
         positionPage.add(positionGroup);
 

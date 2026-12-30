@@ -1,12 +1,13 @@
 # WhiteSur Titlebar
 
-A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, and Eudic, without modifying those applications or injecting code.
+A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, Eudic, and Feishu, without modifying those applications or injecting code.
 
-一个 GNOME Shell 扩展：为 QQ、OpenCode 和 Eudic 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
+一个 GNOME Shell 扩展：为 QQ、OpenCode、Eudic 和飞书（Feishu）窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
 
 - **QQ**：可在设置里选择把按钮放在左侧或右侧（默认左侧）。左侧按关闭、最小化、最大化/还原排列，右侧按最小化、最大化、关闭排列；另一侧 QQ 原生的标题栏按钮用同色遮罩盖住。
 - **OpenCode**：保留 OpenCode（Rune 桌面端）原有标题栏背景和左侧内容，只遮罩右侧原生窗口按钮并叠放交通灯。OpenCode 的交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **Eudic**：只对 Eudic 的主窗口“欧路词典”和设置窗口“设置中心”生效；主窗口遮罩右侧原生账号按钮及最小化/最大化/关闭按钮，设置窗口只遮罩右侧原生关闭按钮，保留应用图标、标题和左侧导航等内容；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
+- **飞书（Feishu）**：保留飞书顶部标题栏的背景、头像、加号和右侧历史/最近按钮，只遮罩最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯。交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 
 ![WhiteSur Titlebar](screenshot.png)
 
@@ -16,6 +17,7 @@ A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window
 - QQ Linux 版（窗口类名默认匹配 `QQ`、`linuxqq`）
 - OpenCode 桌面端（Rune 标题栏，标题栏高度 44px，右侧原生按钮簇宽 115px；窗口类名默认匹配 `ai.opencode.desktop`、`opencode`）
 - Eudic（QtWebEngine 桌面端，标题栏高度 34px，右侧账号按钮及三个原生窗口控制按钮共宽 184px；窗口类名默认匹配 `eudic`，仅匹配标题“欧路词典”和“设置中心”）
+- 飞书桌面端（标题栏高度 28px，右侧最小化/最大化/关闭三个原生按钮共宽 102px；窗口类名默认匹配 `bytedance-feishu`）
 - 仅测试了 Wayland 会话；X11 理论上也可用
 
 ## 安装
@@ -72,19 +74,29 @@ OpenCode 的进程、文件和内存都看不到这个扩展；扩展也不截�
 
 Eudic 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
 
+### 飞书（Feishu）
+
+- **窗口匹配**：按窗口类名匹配，默认 `bytedance-feishu`；只处理普通窗口和对话框，排除菜单、提示框、工具栏等临时窗口。默认不会匹配 `bytedance-feishu-stable` 等辅助窗口；留空时匹配类名中包含 `feishu` 或 `lark` 的窗口。
+- **仅遮罩右侧原生按钮**：飞书自绘标题栏高 28px，右侧最小化、最大化、关闭三个原生按钮各宽 34px，共 102px。扩展把同色遮罩贴合在窗口 X11 surface actor 的右上角，覆盖最右侧 102×28px 的区域；头像、加号、历史/最近按钮以及其他标题栏内容保持不变。标题栏底色通过读取飞书窗口自身标题栏中一块空白区域的像素确定（亮色通常为 `#ecedee`，暗色主题使用采样值，未采样前回退到 `#1f2022`），不使用整屏截图，也不保存图像。
+- **交通灯覆盖层**：在 28px 高的标题栏内绘制 16px WhiteSur 圆点，命中区域 24px，间距 8px，垂直居中，圆点距右边缘与距上边缘相同（均为 6px）；右侧顺序为最小化、最大化/还原、关闭。遮罩和按钮作为 surface actor 的子 actor，随窗口移动、缩放和最小化/还原/最大化动画一起变化。
+- **输入层**：在 `Main.uiGroup` 中放置透明输入层，拦截被遮住的 102px 原生按钮区域；按钮负责点击、悬停和按下状态，空白区域可拖动窗口，并只对高于当前窗口的遮挡区域停用输入。窗口最大化、全屏、工作区切换、总览、聚焦/失焦、横向缩放和关闭动画均有处理。
+
+飞书的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
+
 ## 设置
 
 在“扩展”应用的设置页中包含“窗口匹配”和“按钮位置”两个标签页：
 
-- **窗口匹配**：分别配置 QQ、OpenCode 和 Eudic。
-  - 可单独开关是否启用 QQ / OpenCode / Eudic 的 WhiteSur 标题栏按钮。
+- **窗口匹配**：分别配置 QQ、OpenCode、Eudic 和飞书。
+  - 可单独开关是否启用 QQ / OpenCode / Eudic / 飞书的 WhiteSur 标题栏按钮。
   - QQ 窗口类名为 `window-classes`，默认 `QQ,linuxqq`，多个类名用英文逗号分隔，不区分大小写。
   - OpenCode 窗口类名为 `opencode-window-classes`，默认 `ai.opencode.desktop,opencode`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `opencode` 或 `ai.opencode` 的窗口。
   - Eudic 窗口类名为 `eudic-window-classes`，默认 `eudic`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `eudic` 的窗口。Eudic 仅在标题为“欧路词典”或“设置中心”的窗口中生效。
+  - 飞书窗口类名为 `feishu-window-classes`，默认 `bytedance-feishu`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `feishu` 或 `lark` 的窗口。
   - 修改窗口类名或开关后立即重建对应应用的覆盖层。
-- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode 和 Eudic 固定显示在右侧，不受此设置影响。
+- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode、Eudic 和飞书固定显示在右侧，不受此设置影响。
 
-QQ、OpenCode 和 Eudic 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode 或 Eudic 固定右侧的按钮布局。
+QQ、OpenCode、Eudic 和飞书的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode、Eudic 或飞书固定右侧的按钮布局。
 
 ## 卸载
 
@@ -96,7 +108,7 @@ cd WhiteSur-Titlebar
 ## 限制
 
 - 只适用于 GNOME Shell 50
-- 它是窗口覆盖层，不是 QQ、OpenCode 或 Eudic 插件
+- 它是窗口覆盖层，不是 QQ、OpenCode、Eudic 或飞书插件
 - QQ 如果改变标题栏布局，可能需要更新扩展
 - QQ 右侧遮罩固定覆盖窗口最右侧 150px，而原生最小化/最大化/关闭按钮约占 108px；落在该区域内的其他标题栏按钮（例如窄栏/经典模式切换，具体取决于 QQ 版本和布局）也会被遮住。区域左侧的天气/小程序等内容不会被这张遮罩隐藏
 - QQ 交通灯放在左侧时会覆盖 QQ 标题栏左上角原本的文字/头像内容
@@ -109,9 +121,11 @@ cd WhiteSur-Titlebar
 - OpenCode 着色器挂在窗口内层 surface actor 上，交通灯视觉覆盖层则位于外层 surface 容器 actor 中，因此窗口管理器的整体变形/缩放/透明度动画（如最小化/还原的 magic-lamp 变形和最大化/还原的尺寸过渡）会同时作用在已遮罩的标题栏与交通灯之上；当前开发环境为 Wayland，同时兼容 X11 surface actor
 - Eudic 依赖当前 Qt 自绘标题栏布局：顶部 34px、主窗口右侧账号按钮及三个原生按钮共 184px、设置窗口右侧关闭按钮 30px。如果 Eudic 更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
 - Eudic 只处理标题为“欧路词典”和“设置中心”的窗口；其他标题（包括 `eudic` 弹出窗口）不会附加覆盖层
+- 飞书依赖当前自绘标题栏布局：顶部 28px、右侧最小化/最大化/关闭三个原生按钮共 102px。如果飞书更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
+- 飞书默认只按 `bytedance-feishu` 匹配主窗口，`bytedance-feishu-stable` 等辅助窗口不会被默认附加覆盖层
 
 ## 许可证与署名
 
 扩展代码和 SVG 素材均使用 MIT License，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
 
-SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。
+SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。飞书（Feishu）和 Lark 是其各自所有者的商标，本扩展与字节跳动无隶属关系。
