@@ -40,15 +40,6 @@ cd WhiteSur-Titlebar
 
 当前正在运行的 GNOME Shell 不会热加载新安装的扩展，所以**必须注销并重新登录一次**。重新登录后扩展会自动启用，不需要再手动打开开关。
 
-### 从旧版 QQ / OpenCode 扩展升级
-
-首次安装这个统一版本时，`install.sh` 会：
-
-1. 从旧 QQ 设置路径 `/org/gnome/shell/extensions/qq-whitesur-lights/` 迁移 QQ 窗口类名和交通灯位置到新路径。
-2. 从旧 OpenCode 设置路径 `/org/gnome/shell/extensions/opencode-whitesur-lights/` 迁移 OpenCode 窗口类名到 `opencode-window-classes`。
-3. 禁用并移除旧的 QQ / OpenCode 扩展 UUID，启用新的 `whitesur-titlebar@zzxxchen.github.io`。
-4. 保留旧 dconf 数据作为备份，不删除旧设置路径。
-
 ## 原理
 
 ### QQ
