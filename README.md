@@ -1,11 +1,12 @@
 # WhiteSur Titlebar
 
-A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ and OpenCode, without modifying either application or injecting code.
+A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, and Eudic, without modifying those applications or injecting code.
 
-一个 GNOME Shell 扩展：为 QQ 和 OpenCode 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
+一个 GNOME Shell 扩展：为 QQ、OpenCode 和 Eudic 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
 
 - **QQ**：可在设置里选择把按钮放在左侧或右侧（默认左侧）。左侧按关闭、最小化、最大化/还原排列，右侧按最小化、最大化、关闭排列；另一侧 QQ 原生的标题栏按钮用同色遮罩盖住。
 - **OpenCode**：保留 OpenCode（Rune 桌面端）原有标题栏背景和左侧内容，只遮罩右侧原生窗口按钮并叠放交通灯。OpenCode 的交通灯固定显示在右侧，不受 QQ 的位置设置影响。
+- **Eudic**：只对 Eudic 的主窗口“欧路词典”和设置窗口“设置中心”生效；主窗口遮罩右侧原生账号按钮及最小化/最大化/关闭按钮，设置窗口只遮罩右侧原生关闭按钮，保留应用图标、标题和左侧导航等内容；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 
 ![WhiteSur Titlebar](screenshot.png)
 
@@ -14,6 +15,7 @@ A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window
 - Ubuntu 26.04 / GNOME Shell 50
 - QQ Linux 版（窗口类名默认匹配 `QQ`、`linuxqq`）
 - OpenCode 桌面端（Rune 标题栏，标题栏高度 44px，右侧原生按钮簇宽 115px；窗口类名默认匹配 `ai.opencode.desktop`、`opencode`）
+- Eudic（QtWebEngine 桌面端，标题栏高度 34px，右侧账号按钮及三个原生窗口控制按钮共宽 184px；窗口类名默认匹配 `eudic`，仅匹配标题“欧路词典”和“设置中心”）
 - 仅测试了 Wayland 会话；X11 理论上也可用
 
 ## 安装
@@ -61,18 +63,28 @@ QQ 的进程、文件、签名和内存都看不到这个扩展。
 
 OpenCode 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
 
+### Eudic
+
+- **窗口匹配**：只处理窗口类名匹配（默认 `eudic`）且标题完全为“欧路词典”或“设置中心”的主窗口和设置窗口；菜单、弹出菜单、提示框、工具栏等临时窗口，以及标题为 `eudic` 的弹出窗口都会被排除。
+- **仅遮罩右侧原生按钮**：Eudic 自绘的标题栏高 34px。主窗口右侧原生账号按钮及最小化、最大化、关闭按钮各宽 46px，共 184px；扩展把同色遮罩贴合在窗口 X11 surface actor 的右上角，覆盖最右侧 184×34px 的区域，屏蔽账号按钮并保留应用图标、标题、前进/后退、左侧导航以及标题栏其余内容。设置窗口是固定尺寸对话框，原生标题栏只有右侧 30px 的关闭按钮，没有最小化/最大化，因此扩展只遮罩右侧 38×34px 区域并只显示关闭圆点。标题栏底色通过读取 Eudic 窗口自身标题栏的一小块空白区域确定（暗色通常为 `#313133`，亮色对应 Eudic 当前主题），不使用整屏截图，也不保存图像。
+- **交通灯覆盖层**：在与 QQ 相同的 34px 标题栏内绘制 16px WhiteSur 圆点，命中区域 24px，间距 8px，垂直居中，圆点距右边缘与距上边缘相同（均为 9px）；主窗口右侧顺序为最小化、最大化/还原、关闭，设置窗口只保留关闭。遮罩和按钮作为 surface actor 的子 actor，随窗口移动、缩放和最小化/还原/最大化动画一起变化。
+- **输入层**：在 `Main.uiGroup` 中放置透明输入层，拦截被遮住的 184px 原生按钮区域；按钮负责点击、悬停和按下状态，空白区域可拖动窗口，并只对高于当前窗口的遮挡区域停用输入。窗口最大化、全屏、工作区切换、总览、聚焦/失焦、横向缩放和关闭动画均有处理。
+
+Eudic 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
+
 ## 设置
 
 在“扩展”应用的设置页中包含“窗口匹配”和“按钮位置”两个标签页：
 
-- **窗口匹配**：分别配置 QQ 和 OpenCode。
-  - 可单独开关是否启用 QQ / OpenCode 的 WhiteSur 标题栏按钮。
+- **窗口匹配**：分别配置 QQ、OpenCode 和 Eudic。
+  - 可单独开关是否启用 QQ / OpenCode / Eudic 的 WhiteSur 标题栏按钮。
   - QQ 窗口类名为 `window-classes`，默认 `QQ,linuxqq`，多个类名用英文逗号分隔，不区分大小写。
   - OpenCode 窗口类名为 `opencode-window-classes`，默认 `ai.opencode.desktop,opencode`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `opencode` 或 `ai.opencode` 的窗口。
+  - Eudic 窗口类名为 `eudic-window-classes`，默认 `eudic`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `eudic` 的窗口。Eudic 仅在标题为“欧路词典”或“设置中心”的窗口中生效。
   - 修改窗口类名或开关后立即重建对应应用的覆盖层。
-- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode 固定显示在右侧，不受此设置影响。
+- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode 和 Eudic 固定显示在右侧，不受此设置影响。
 
-QQ 和 OpenCode 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode 固定右侧的按钮布局。
+QQ、OpenCode 和 Eudic 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode 或 Eudic 固定右侧的按钮布局。
 
 ## 卸载
 
@@ -84,7 +96,7 @@ cd WhiteSur-Titlebar
 ## 限制
 
 - 只适用于 GNOME Shell 50
-- 它是窗口覆盖层，不是 QQ 或 OpenCode 插件
+- 它是窗口覆盖层，不是 QQ、OpenCode 或 Eudic 插件
 - QQ 如果改变标题栏布局，可能需要更新扩展
 - 扩展不会隐藏 QQ 标题栏里的天气/小程序等其他按钮
 - QQ 交通灯放在左侧时会覆盖 QQ 标题栏左上角原本的文字/头像内容
@@ -95,9 +107,11 @@ cd WhiteSur-Titlebar
 - OpenCode 启动/加载画面或 playground 的标题栏背景可能比正式主界面略亮（如 `#121314` / `#161616`），此时按钮遮罩区域可能短暂显出背景色差；主界面加载完成后遮罩色与标题栏背景一致
 - OpenCode 右侧 115px 原本是 Rune 原生按钮区域，转换后由交通灯占用
 - OpenCode 着色器挂在窗口内层 surface actor 上，交通灯视觉覆盖层则位于外层 surface 容器 actor 中，因此窗口管理器的整体变形/缩放/透明度动画（如最小化/还原的 magic-lamp 变形和最大化/还原的尺寸过渡）会同时作用在已遮罩的标题栏与交通灯之上；当前开发环境为 Wayland，同时兼容 X11 surface actor
+- Eudic 依赖当前 Qt 自绘标题栏布局：顶部 34px、主窗口右侧账号按钮及三个原生按钮共 184px、设置窗口右侧关闭按钮 30px。如果 Eudic 更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
+- Eudic 只处理标题为“欧路词典”和“设置中心”的窗口；其他标题（包括 `eudic` 弹出窗口）不会附加覆盖层
 
 ## 许可证与署名
 
 扩展代码和 SVG 素材均使用 MIT License，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
 
-SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。
+SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。

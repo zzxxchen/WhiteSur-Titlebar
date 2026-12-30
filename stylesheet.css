@@ -425,3 +425,161 @@
 .oc-wsl-dark.oc-wsl-inactive.oc-wsl-maximized .oc-wsl-max:active .oc-wsl-icon {
     background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
 }
+
+/* Eudic overlay: masks the native right-side caption buttons and draws the
+ * WhiteSur traffic lights. lib/eudic.js samples Eudic's titlebar locally to
+ * refine the mask color for both light and dark themes. */
+
+.eud-wsl-strip {
+    background-color: #f9f9f9;
+    border-radius: 0;
+}
+
+.eud-wsl-strip.eud-wsl-dark {
+    background-color: #313133;
+}
+
+.eud-wsl-input {
+    background-color: transparent;
+}
+
+/* 24px hit area; the 16px dot is left-aligned inside it. */
+.eud-wsl-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.eud-wsl-button:hover,
+.eud-wsl-button:active,
+.eud-wsl-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.eud-wsl-icon {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+
+.eud-wsl-input-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.eud-wsl-input-button:hover,
+.eud-wsl-input-button:active,
+.eud-wsl-input-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Focused window: colored buttons. */
+.eud-wsl-min .eud-wsl-icon {
+    background-image: url("./assets/svg-min.svg");
+}
+
+.eud-wsl-min:hover .eud-wsl-icon {
+    background-image: url("./assets/svg-min-hover.svg");
+}
+
+.eud-wsl-min:active .eud-wsl-icon {
+    background-image: url("./assets/svg-min-active.svg");
+}
+
+.eud-wsl-max .eud-wsl-icon {
+    background-image: url("./assets/svg-max.svg");
+}
+
+.eud-wsl-max:hover .eud-wsl-icon {
+    background-image: url("./assets/svg-max-hover.svg");
+}
+
+.eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-max-active.svg");
+}
+
+.eud-wsl-maximized .eud-wsl-max:hover .eud-wsl-icon {
+    background-image: url("./assets/svg-unmax-hover.svg");
+}
+
+.eud-wsl-maximized .eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-unmax-active.svg");
+}
+
+.eud-wsl-close .eud-wsl-icon {
+    background-image: url("./assets/svg-close.svg");
+}
+
+.eud-wsl-close:hover .eud-wsl-icon {
+    background-image: url("./assets/svg-close-hover.svg");
+}
+
+.eud-wsl-close:active .eud-wsl-icon {
+    background-image: url("./assets/svg-close-active.svg");
+}
+
+/* Unfocused window: grayscale buttons. */
+.eud-wsl-inactive .eud-wsl-min .eud-wsl-icon,
+.eud-wsl-inactive .eud-wsl-max .eud-wsl-icon,
+.eud-wsl-inactive .eud-wsl-close .eud-wsl-icon {
+    background-image: url("./assets/svg-generic-nonfocused.svg");
+}
+
+.eud-wsl-inactive .eud-wsl-min:hover .eud-wsl-icon,
+.eud-wsl-inactive .eud-wsl-min:active .eud-wsl-icon {
+    background-image: url("./assets/svg-min-nonfocused-hover.svg");
+}
+
+.eud-wsl-inactive .eud-wsl-max:hover .eud-wsl-icon,
+.eud-wsl-inactive .eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-max-nonfocused-hover.svg");
+}
+
+.eud-wsl-inactive .eud-wsl-close:hover .eud-wsl-icon,
+.eud-wsl-inactive .eud-wsl-close:active .eud-wsl-icon {
+    background-image: url("./assets/svg-close-nonfocused-hover.svg");
+}
+
+.eud-wsl-inactive.eud-wsl-maximized .eud-wsl-max:hover .eud-wsl-icon,
+.eud-wsl-inactive.eud-wsl-maximized .eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-nonfocused-hover.svg");
+}
+
+/* Unfocused dark window. */
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-min .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-max .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-close .eud-wsl-icon {
+    background-image: url("./assets/svg-generic-dark-nonfocused.svg");
+}
+
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-min:hover .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-min:active .eud-wsl-icon {
+    background-image: url("./assets/svg-min-dark-nonfocused-hover.svg");
+}
+
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-max:hover .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-max-dark-nonfocused-hover.svg");
+}
+
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-close:hover .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive .eud-wsl-close:active .eud-wsl-icon {
+    background-image: url("./assets/svg-close-dark-nonfocused-hover.svg");
+}
+
+.eud-wsl-dark.eud-wsl-inactive.eud-wsl-maximized .eud-wsl-max:hover .eud-wsl-icon,
+.eud-wsl-dark.eud-wsl-inactive.eud-wsl-maximized .eud-wsl-max:active .eud-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
+}
