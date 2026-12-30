@@ -3,6 +3,7 @@ import {EudicTitlebarController} from './lib/eudic.js';
 import {FeishuTitlebarController} from './lib/feishu.js';
 import {OpenCodeTitlebarController} from './lib/opencode.js';
 import {QQTitlebarController} from './lib/qq.js';
+import {WpsTitlebarController} from './lib/wps.js';
 
 export default class WhiteSurTitlebarExtension extends Extension {
     enable() {
@@ -11,13 +12,19 @@ export default class WhiteSurTitlebarExtension extends Extension {
         this._opencode = new OpenCodeTitlebarController();
         this._eudic = new EudicTitlebarController();
         this._feishu = new FeishuTitlebarController();
+        this._wps = new WpsTitlebarController();
         this._qq.enable(this._settings);
         this._opencode.enable(this._settings);
         this._eudic.enable(this._settings);
         this._feishu.enable(this._settings);
+        this._wps.enable(this._settings);
     }
 
     disable() {
+        if (this._wps) {
+            this._wps.disable();
+            this._wps = null;
+        }
         if (this._feishu) {
             this._feishu.disable();
             this._feishu = null;

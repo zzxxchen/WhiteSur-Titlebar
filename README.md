@@ -1,13 +1,14 @@
 # WhiteSur Titlebar
 
-A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, Eudic, and Feishu, without modifying those applications or injecting code.
+A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, Eudic, Feishu, and WPS Office, without modifying those applications or injecting code.
 
-一个 GNOME Shell 扩展：为 QQ、OpenCode、Eudic 和飞书（Feishu）窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
+一个 GNOME Shell 扩展：为 QQ、OpenCode、Eudic、飞书（Feishu）和 WPS Office 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
 
 - **QQ**：可在设置里选择把按钮放在左侧或右侧（默认左侧）。左侧按关闭、最小化、最大化/还原排列，右侧按最小化、最大化、关闭排列；另一侧 QQ 原生的标题栏按钮用同色遮罩盖住。
 - **OpenCode**：保留 OpenCode（Rune 桌面端）原有标题栏背景和左侧内容，只遮罩右侧原生窗口按钮并叠放交通灯。OpenCode 的交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **Eudic**：只对 Eudic 的主窗口“欧路词典”和设置窗口“设置中心”生效；主窗口遮罩右侧原生账号按钮及最小化/最大化/关闭按钮，设置窗口只遮罩右侧原生关闭按钮，保留应用图标、标题和左侧导航等内容；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **飞书（Feishu）**：保留飞书顶部标题栏的背景、头像和加号，遮罩右侧历史/最近按钮以及最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯。交通灯固定显示在右侧，不受 QQ 的位置设置影响。
+- **WPS Office**：保留 WPS 自绘标题栏的标签页、菜单、搜索框、登录入口等内容，只遮罩最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯。标题栏底色从 WPS 窗口标题栏自身采样，适配浅色/深色外观；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 
 ![WhiteSur Titlebar](screenshot.png)
 
@@ -18,6 +19,7 @@ A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window
 - OpenCode 桌面端（Rune 标题栏，标题栏高度 44px，右侧原生按钮簇宽 115px；窗口类名默认匹配 `ai.opencode.desktop`、`opencode`）
 - Eudic（QtWebEngine 桌面端，标题栏高度 34px，右侧账号按钮及三个原生窗口控制按钮共宽 184px；窗口类名默认匹配 `eudic`，仅匹配标题“欧路词典”和“设置中心”）
 - 飞书桌面端（标题栏高度 28px，右侧历史/最近按钮及最小化/最大化/关闭三个原生按钮共约 150px；窗口类名默认匹配 `bytedance-feishu`）
+- WPS Office（自绘标题栏可见区域高 40px，最大化时收紧为 38px；顶部有 2px 外边框，右侧最小化/最大化/关闭三个原生按钮各宽 40px，共 120px；窗口类名默认匹配 `wpsoffice`）
 - 仅测试了 Wayland 会话；X11 理论上也可用
 
 ## 安装
@@ -83,20 +85,30 @@ Eudic 的进程、文件和内存都看不到这个扩展；扩展也不截屏�
 
 飞书的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
 
+### WPS Office
+
+- **窗口匹配**：按窗口类名匹配，默认 `wpsoffice`；只处理普通窗口（`NORMAL`），排除菜单、提示框、工具栏、对话框等临时窗口。留空时匹配类名中包含 `wpsoffice`、`wps` 或 `kingsoft` 的窗口。
+- **遮罩右侧原生窗口按钮**：WPS 自绘标题栏位于顶部 2px 外边框下方，可见标题栏高 40px；最大化时 WPS 会移除 2px 窗口边距并把可见标题栏收紧为 38px，扩展会自动同步。最右侧的最小化、最大化/还原、关闭三个原生按钮各宽 40px，共 120px。扩展把同色遮罩贴合在窗口 X11 surface actor 的右上角，常规窗口覆盖右侧 120×40px、最大化窗口覆盖 120×38px 的区域，保留顶部和右侧的 2px 外边框，屏蔽三个原生按钮并保留标签页、菜单、搜索框、立即登录等其余标题栏内容。标题栏底色通过读取 WPS 窗口自身标题栏中一块空白区域的像素确定（亮色通常为 `#f0f0f0`，深色外观回退到 `#1f1f1f`），不使用整屏截图，也不保存图像；切换深色外观后会重新采样，并自动切换深色交通灯图标样式。最大化/取消最大化和最小化/还原动画期间会暂缓采样，动画结束后重新采样，避免过渡帧导致遮罩颜色错误。
+- **交通灯覆盖层**：在 40px（最大化时 38px）高的标题栏内绘制 16px WhiteSur 圆点，命中区域 24px，间距 8px，垂直居中，圆点距右边缘与距上边缘相同（常规 12px，最大化 11px）；右侧顺序为最小化、最大化/还原、关闭。遮罩和按钮作为 surface actor 的子 actor，随窗口移动、缩放和最小化/还原/最大化动画一起变化。
+- **输入层**：在 `Main.uiGroup` 中放置透明输入层，拦截被遮住的 120px 区域；按钮负责点击、悬停和按下状态，空白区域可拖动窗口，并只对高于当前窗口的遮挡区域停用输入。窗口最大化、全屏、工作区切换、总览、聚焦/失焦、横向缩放和关闭动画均有处理。
+
+WPS Office 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
+
 ## 设置
 
 在“扩展”应用的设置页中包含“窗口匹配”和“按钮位置”两个标签页：
 
-- **窗口匹配**：分别配置 QQ、OpenCode、Eudic 和飞书。
-  - 可单独开关是否启用 QQ / OpenCode / Eudic / 飞书的 WhiteSur 标题栏按钮。
+- **窗口匹配**：分别配置 QQ、OpenCode、Eudic、飞书和 WPS。
+  - 可单独开关是否启用 QQ / OpenCode / Eudic / 飞书 / WPS 的 WhiteSur 标题栏按钮。
   - QQ 窗口类名为 `window-classes`，默认 `QQ,linuxqq`，多个类名用英文逗号分隔，不区分大小写。
   - OpenCode 窗口类名为 `opencode-window-classes`，默认 `ai.opencode.desktop,opencode`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `opencode` 或 `ai.opencode` 的窗口。
   - Eudic 窗口类名为 `eudic-window-classes`，默认 `eudic`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `eudic` 的窗口。Eudic 仅在标题为“欧路词典”或“设置中心”的窗口中生效。
   - 飞书窗口类名为 `feishu-window-classes`，默认 `bytedance-feishu`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `feishu` 或 `lark` 的窗口。
+  - WPS 窗口类名为 `wps-window-classes`，默认 `wpsoffice`，多个类名用英文逗号分隔，不区分大小写；留空则匹配包含 `wpsoffice`、`wps` 或 `kingsoft` 的窗口。
   - 修改窗口类名或开关后立即重建对应应用的覆盖层。
-- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode、Eudic 和飞书固定显示在右侧，不受此设置影响。
+- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode、Eudic、飞书和 WPS 固定显示在右侧，不受此设置影响。
 
-QQ、OpenCode、Eudic 和飞书的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode、Eudic 或飞书固定右侧的按钮布局。
+QQ、OpenCode、Eudic、飞书和 WPS 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode、Eudic、飞书或 WPS 固定右侧的按钮布局。
 
 ## 卸载
 
@@ -108,7 +120,7 @@ cd WhiteSur-Titlebar
 ## 限制
 
 - 只适用于 GNOME Shell 50
-- 它是窗口覆盖层，不是 QQ、OpenCode、Eudic 或飞书插件
+- 它是窗口覆盖层，不是 QQ、OpenCode、Eudic、飞书或 WPS 插件
 - QQ 如果改变标题栏布局，可能需要更新扩展
 - QQ 右侧遮罩固定覆盖窗口最右侧 150px，而原生最小化/最大化/关闭按钮约占 108px；落在该区域内的其他标题栏按钮（例如窄栏/经典模式切换，具体取决于 QQ 版本和布局）也会被遮住。区域左侧的天气/小程序等内容不会被这张遮罩隐藏
 - QQ 交通灯放在左侧时会覆盖 QQ 标题栏左上角原本的文字/头像内容
@@ -123,9 +135,11 @@ cd WhiteSur-Titlebar
 - Eudic 只处理标题为“欧路词典”和“设置中心”的窗口；其他标题（包括 `eudic` 弹出窗口）不会附加覆盖层
 - 飞书依赖当前自绘标题栏布局：顶部 28px、右侧历史/最近按钮及最小化/最大化/关闭三个原生按钮共约 150px。如果飞书更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
 - 飞书默认只按 `bytedance-feishu` 匹配主窗口，`bytedance-feishu-stable` 等辅助窗口不会被默认附加覆盖层
+- WPS 依赖当前自绘标题栏布局：顶部 2px 外边框、其下 40px 可见标题栏（最大化时 38px）、右侧最小化/最大化/关闭三个 40px 原生按钮共 120px。如果 WPS 更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
+- WPS 只处理类名匹配的普通窗口（默认 `wpsoffice`）；菜单、提示框、工具栏和对话框等临时窗口不会附加覆盖层
 
 ## 许可证与署名
 
 扩展代码和 SVG 素材均使用 MIT License，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
 
-SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。飞书（Feishu）和 Lark 是其各自所有者的商标，本扩展与字节跳动无隶属关系。
+SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。飞书（Feishu）和 Lark 是其各自所有者的商标，本扩展与字节跳动无隶属关系。WPS Office 是金山办公（Kingsoft）的商标/产品，本扩展与金山办公无隶属关系。

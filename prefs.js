@@ -193,6 +193,16 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
             resetSubtitle: '将飞书窗口类名改回 bytedance-feishu。',
         });
 
+        addWindowClassesGroup({
+            page: matchingPage,
+            groupTitle: 'WPS',
+            enabledKey: 'wps-enabled',
+            enabledSubtitle: '在匹配的 WPS 窗口上显示交通灯按钮。',
+            settingsKey: 'wps-window-classes',
+            description: '只对匹配的 WPS 窗口生效，多个类名用英文逗号分隔。默认 wpsoffice。交通灯固定显示在右侧。',
+            resetSubtitle: '将 WPS 窗口类名改回 wpsoffice。',
+        });
+
         const positionPage = new Adw.PreferencesPage({
             title: '按钮位置',
             icon_name: 'preferences-desktop-appearance-symbolic',
@@ -201,7 +211,7 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
 
         const positionGroup = new Adw.PreferencesGroup({
             title: 'QQ 按钮位置',
-            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode、Eudic 和飞书固定显示在右侧。',
+            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode、Eudic、飞书和 WPS 固定显示在右侧。',
         });
         positionPage.add(positionGroup);
 
