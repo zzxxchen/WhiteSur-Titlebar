@@ -584,8 +584,8 @@
     background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
 }
 
-/* Feishu overlay: masks the native right-side window controls (leaving the
- * history/recent button intact) and draws the WhiteSur traffic lights.
+/* Feishu overlay: masks the right-side history/recent button and the native
+ * window controls, and draws the WhiteSur traffic lights.
  * lib/feishu.js samples Feishu's titlebar locally to refine the mask color
  * for both light and dark themes. */
 
