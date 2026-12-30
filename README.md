@@ -1,14 +1,15 @@
 # WhiteSur Titlebar
 
-A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, Eudic, Feishu, and WPS Office, without modifying those applications or injecting code.
+A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window controls to QQ, OpenCode, Eudic, Feishu, WPS Office, and RustDesk, without modifying those applications or injecting code.
 
-一个 GNOME Shell 扩展：为 QQ、OpenCode、Eudic、飞书（Feishu）和 WPS Office 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
+一个 GNOME Shell 扩展：为 QQ、OpenCode、Eudic、飞书（Feishu）、WPS Office 和 RustDesk 窗口绘制 WhiteSur 风格交通灯按钮，不修改应用、不注入任何代码。
 
 - **QQ**：可在设置里选择把按钮放在左侧或右侧（默认左侧）。左侧按关闭、最小化、最大化/还原排列，右侧按最小化、最大化、关闭排列；另一侧 QQ 原生的标题栏按钮用同色遮罩盖住。
 - **OpenCode**：保留 OpenCode（Rune 桌面端）原有标题栏背景和左侧内容，只遮罩右侧原生窗口按钮并叠放交通灯。OpenCode 的交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **Eudic**：只对 Eudic 的主窗口“欧路词典”和设置窗口“设置中心”生效；主窗口遮罩右侧原生账号按钮及最小化/最大化/关闭按钮，设置窗口只遮罩右侧原生关闭按钮，保留应用图标、标题和左侧导航等内容；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **飞书（Feishu）**：保留飞书顶部标题栏的背景、头像和加号，遮罩右侧历史/最近按钮以及最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯。交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 - **WPS Office**：保留 WPS 自绘标题栏的标签页、菜单、搜索框、登录入口等内容，只遮罩最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯。标题栏底色从 WPS 窗口标题栏自身采样，适配浅色/深色外观；交通灯固定显示在右侧，不受 QQ 的位置设置影响。
+- **RustDesk**：保留 RustDesk 自绘标题栏的图标、标签页和设置按钮等内容，只遮罩最右侧的最小化/最大化/关闭三个原生按钮并叠放交通灯；圆角、1px 窗口边框和标题栏底色都会跟随 RustDesk 自身绘制。交通灯固定显示在右侧，不受 QQ 的位置设置影响。
 
 ![WhiteSur Titlebar](screenshot.png)
 
@@ -20,6 +21,7 @@ A standalone GNOME Shell extension that adds WhiteSur-style traffic-light window
 - Eudic（QtWebEngine 桌面端，标题栏高度 34px，右侧账号按钮及三个原生窗口控制按钮共宽 184px；窗口类名默认匹配 `eudic`，仅匹配标题“欧路词典”和“设置中心”）
 - 飞书桌面端（标题栏高度 28px，右侧历史/最近按钮及最小化/最大化/关闭三个原生按钮共约 150px；窗口类名默认匹配 `bytedance-feishu`）
 - WPS Office（自绘标题栏可见区域高 40px，最大化时收紧为 38px；顶部有 2px 外边框，右侧最小化/最大化/关闭三个原生按钮各宽 40px，共 120px；窗口类名默认匹配 `wpsoffice`）
+- RustDesk（Flutter 自绘标题栏，原生 Wayland；顶部 1px 边框下有 27px 高的标题栏，右侧最小化/最大化/关闭三个原生按钮各宽 27px，共 81px；未最大化时窗口内容顶部右上角为 12px 圆角；窗口类名默认匹配 `rustdesk`、`com.carriez.flutter_hbb`）
 - 仅测试了 Wayland 会话；X11 理论上也可用
 
 ## 安装
@@ -94,14 +96,23 @@ Eudic 的进程、文件和内存都看不到这个扩展；扩展也不截屏�
 
 WPS Office 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
 
+### RustDesk
+
+- **窗口匹配**：自动识别 RustDesk 窗口，只处理普通窗口（`NORMAL`），排除菜单、提示框、工具栏等临时窗口；默认匹配 `rustdesk` 和 `com.carriez.flutter_hbb`。
+- **遮罩右侧原生窗口按钮**：RustDesk 使用 Flutter 自绘标题栏，整个标题栏高 28px，由最顶部 1px 窗口边框和其下 27px 高的标题栏组成，标题栏下方还有 1px 分隔线。最右侧的最小化、最大化/还原、关闭三个原生按钮各为 27×27px，共 81px；主窗口的设置齿轮按钮紧挨在它们左侧，扩展会保留它。扩展在标题栏右上角贴合一块 81×27px 的同色遮罩，保留顶部和右侧的 1px 边框以及底部分隔线，遮罩右上角按 RustDesk 自身的 12px 圆角裁切（遮罩保留 1px 边框，取 11px 内圆角；最大化或全屏时变为直角）。连接管理器窗口（高 490px，聊天关闭时宽 300px、打开时宽 700px）原生只绘制最小化和关闭按钮，扩展会自动隐藏最大化按钮并把遮罩缩为 54px 两按钮宽。标题栏底色通过读取 RustDesk 窗口自身标题栏左侧、边框与图标之间的一小块空白区域确定（浅色主题通常为 `#efeff2`，深色主题通常为 `#24252b`），不使用整屏截图，也不保存图像；首次打开时在取得实际底色之前不会显示遮罩，避免默认浅色在深色窗口上闪一下；切换主题或动画结束后会重新采样，并自动切换深色交通灯图标样式。
+- **交通灯覆盖层**：在 27px 高的标题栏内绘制 16px WhiteSur 圆点，命中区域 24px，间距 8px，垂直居中，圆点距右边缘 6px；右侧顺序为最小化、最大化/还原、关闭。RustDesk 默认使用原生 Wayland，扩展会把视觉覆盖层放进窗口的 Wayland surface 容器 actor（`MetaSurfaceContainerActorWayland`）中，位于真实 surface 之上，因此会随窗口移动、缩放和最小化/还原/最大化动画一起变化；在 X11 或 window actor 回退路径下也能按 actor/frame 偏移正确定位。
+- **输入层**：在 `Main.uiGroup` 中放置透明输入层，拦截被遮住的 81px 原生按钮区域；按钮负责点击、悬停和按下状态，空白区域可拖动窗口，并只对高于当前窗口的遮挡区域停用输入。窗口最大化、全屏、工作区切换、总览、聚焦/失焦、横向缩放和关闭动画均有处理。
+
+RustDesk 的进程、文件和内存都看不到这个扩展；扩展也不截屏、不保存图像、不发送任何数据。
+
 ## 设置
 
 在“扩展”应用的设置页中包含“窗口匹配”和“按钮位置”两个标签页：
 
-- **窗口匹配**：可单独开关 QQ、OpenCode、Eudic、飞书和 WPS 的 WhiteSur 标题栏按钮。各应用使用内置的窗口匹配规则，无需手动填写窗口类名；切换开关后立即重建对应应用的覆盖层。
-- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode、Eudic、飞书和 WPS 固定显示在右侧，不受此设置影响。
+- **窗口匹配**：可单独开关 QQ、OpenCode、Eudic、飞书、WPS 和 RustDesk 的 WhiteSur 标题栏按钮。各应用使用内置的窗口匹配规则，无需手动填写窗口类名；切换开关后立即重建对应应用的覆盖层。
+- **按钮位置**：`controls-position` 选择 QQ 的交通灯按钮在 `left` / `right`，默认 `left`。OpenCode、Eudic、飞书、WPS 和 RustDesk 固定显示在右侧，不受此设置影响。
 
-QQ、OpenCode、Eudic、飞书和 WPS 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode、Eudic、飞书或 WPS 固定右侧的按钮布局。
+QQ、OpenCode、Eudic、飞书、WPS 和 RustDesk 的设置键彼此独立；QQ 的按钮位置设置不会改变 OpenCode、Eudic、飞书、WPS 或 RustDesk 固定右侧的按钮布局。
 
 ## 卸载
 
@@ -113,7 +124,7 @@ cd WhiteSur-Titlebar
 ## 限制
 
 - 只适用于 GNOME Shell 50
-- 它是窗口覆盖层，不是 QQ、OpenCode、Eudic、飞书或 WPS 插件
+- 它是窗口覆盖层，不是 QQ、OpenCode、Eudic、飞书、WPS 或 RustDesk 插件
 - QQ 如果改变标题栏布局，可能需要更新扩展
 - QQ 右侧遮罩固定覆盖窗口最右侧 150px，而原生最小化/最大化/关闭按钮约占 108px；落在该区域内的其他标题栏按钮（例如窄栏/经典模式切换，具体取决于 QQ 版本和布局）也会被遮住。区域左侧的天气/小程序等内容不会被这张遮罩隐藏
 - QQ 交通灯放在左侧时会覆盖 QQ 标题栏左上角原本的文字/头像内容
@@ -130,9 +141,11 @@ cd WhiteSur-Titlebar
 - 飞书默认只按 `bytedance-feishu` 匹配主窗口，`bytedance-feishu-stable` 等辅助窗口不会被默认附加覆盖层
 - WPS 依赖当前自绘标题栏布局：顶部 2px 外边框、其下 40px 可见标题栏（最大化时 38px）、右侧最小化/最大化/关闭三个 40px 原生按钮共 120px。如果 WPS 更新改变标题栏高度、按钮宽度或顺序，遮罩和交通灯位置可能需要同步调整
 - WPS 只处理类名匹配的普通窗口（默认 `wpsoffice`）；菜单、提示框、工具栏和对话框等临时窗口不会附加覆盖层
+- RustDesk 依赖当前 Flutter 自绘标题栏布局：顶部 1px 边框、其下 27px 标题栏、右侧最小化/最大化/关闭三个 27px 原生按钮共 81px、未最大化时 12px 圆角。如果 RustDesk 更新改变标题栏高度、按钮宽度/顺序或圆角，遮罩和交通灯位置可能需要同步调整
+- RustDesk 的连接管理器窗口（原生只显示最小化和关闭按钮）和等待窗口（原生只显示关闭按钮）也使用同一条 28px 自绘标题栏；扩展按 490px 高、300/700px 宽的连接管理器尺寸识别并隐藏最大化按钮，但等待窗口仍会比原生多显示一个最小化按钮
 
 ## 许可证与署名
 
 扩展代码和 SVG 素材均使用 MIT License，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
 
-SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。飞书（Feishu）和 Lark 是其各自所有者的商标，本扩展与字节跳动无隶属关系。WPS Office 是金山办公（Kingsoft）的商标/产品，本扩展与金山办公无隶属关系。
+SVG 交通灯素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)（MIT License）。QQ 是腾讯的商标，本扩展与腾讯无隶属关系。OpenCode 是其各自所有者的开源项目，本扩展与 OpenCode 项目无隶属关系。Eudic 是其各自所有者的商标/产品，本扩展与 Eudic 无隶属关系。飞书（Feishu）和 Lark 是其各自所有者的商标，本扩展与字节跳动无隶属关系。WPS Office 是金山办公（Kingsoft）的商标/产品，本扩展与金山办公无隶属关系。RustDesk 是其各自所有者的商标/产品，本扩展与 RustDesk 无隶属关系。

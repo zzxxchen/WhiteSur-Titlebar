@@ -901,3 +901,162 @@
 .wps-wsl-dark.wps-wsl-inactive.wps-wsl-maximized .wps-wsl-max:active .wps-wsl-icon {
     background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
 }
+
+/* RustDesk overlay: masks the native minimize/maximize/close buttons on the
+ * right of RustDesk's custom titlebar and draws the WhiteSur traffic
+ * lights. lib/rustdesk.js samples RustDesk's titlebar locally to refine the
+ * mask color for both light and dark themes. */
+
+.rd-wsl-strip {
+    background-color: #efeff2;
+    border-radius: 0 11px 0 0;
+}
+
+.rd-wsl-strip.rd-wsl-dark {
+    background-color: #24252b;
+}
+
+.rd-wsl-input {
+    background-color: transparent;
+}
+
+/* 24px hit area; the 16px dot is left-aligned inside it. */
+.rd-wsl-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.rd-wsl-button:hover,
+.rd-wsl-button:active,
+.rd-wsl-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.rd-wsl-icon {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+}
+
+.rd-wsl-input-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+.rd-wsl-input-button:hover,
+.rd-wsl-input-button:active,
+.rd-wsl-input-button:focus {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Focused window: colored buttons. */
+.rd-wsl-min .rd-wsl-icon {
+    background-image: url("./assets/svg-min.svg");
+}
+
+.rd-wsl-min:hover .rd-wsl-icon {
+    background-image: url("./assets/svg-min-hover.svg");
+}
+
+.rd-wsl-min:active .rd-wsl-icon {
+    background-image: url("./assets/svg-min-active.svg");
+}
+
+.rd-wsl-max .rd-wsl-icon {
+    background-image: url("./assets/svg-max.svg");
+}
+
+.rd-wsl-max:hover .rd-wsl-icon {
+    background-image: url("./assets/svg-max-hover.svg");
+}
+
+.rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-max-active.svg");
+}
+
+.rd-wsl-maximized .rd-wsl-max:hover .rd-wsl-icon {
+    background-image: url("./assets/svg-unmax-hover.svg");
+}
+
+.rd-wsl-maximized .rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-unmax-active.svg");
+}
+
+.rd-wsl-close .rd-wsl-icon {
+    background-image: url("./assets/svg-close.svg");
+}
+
+.rd-wsl-close:hover .rd-wsl-icon {
+    background-image: url("./assets/svg-close-hover.svg");
+}
+
+.rd-wsl-close:active .rd-wsl-icon {
+    background-image: url("./assets/svg-close-active.svg");
+}
+
+/* Unfocused window: grayscale buttons. */
+.rd-wsl-inactive .rd-wsl-min .rd-wsl-icon,
+.rd-wsl-inactive .rd-wsl-max .rd-wsl-icon,
+.rd-wsl-inactive .rd-wsl-close .rd-wsl-icon {
+    background-image: url("./assets/svg-generic-nonfocused.svg");
+}
+
+.rd-wsl-inactive .rd-wsl-min:hover .rd-wsl-icon,
+.rd-wsl-inactive .rd-wsl-min:active .rd-wsl-icon {
+    background-image: url("./assets/svg-min-nonfocused-hover.svg");
+}
+
+.rd-wsl-inactive .rd-wsl-max:hover .rd-wsl-icon,
+.rd-wsl-inactive .rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-max-nonfocused-hover.svg");
+}
+
+.rd-wsl-inactive .rd-wsl-close:hover .rd-wsl-icon,
+.rd-wsl-inactive .rd-wsl-close:active .rd-wsl-icon {
+    background-image: url("./assets/svg-close-nonfocused-hover.svg");
+}
+
+.rd-wsl-inactive.rd-wsl-maximized .rd-wsl-max:hover .rd-wsl-icon,
+.rd-wsl-inactive.rd-wsl-maximized .rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-nonfocused-hover.svg");
+}
+
+/* Unfocused dark window. */
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-min .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-max .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-close .rd-wsl-icon {
+    background-image: url("./assets/svg-generic-dark-nonfocused.svg");
+}
+
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-min:hover .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-min:active .rd-wsl-icon {
+    background-image: url("./assets/svg-min-dark-nonfocused-hover.svg");
+}
+
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-max:hover .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-max-dark-nonfocused-hover.svg");
+}
+
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-close:hover .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive .rd-wsl-close:active .rd-wsl-icon {
+    background-image: url("./assets/svg-close-dark-nonfocused-hover.svg");
+}
+
+.rd-wsl-dark.rd-wsl-inactive.rd-wsl-maximized .rd-wsl-max:hover .rd-wsl-icon,
+.rd-wsl-dark.rd-wsl-inactive.rd-wsl-maximized .rd-wsl-max:active .rd-wsl-icon {
+    background-image: url("./assets/svg-max-is-maximized-dark-nonfocused-hover.svg");
+}

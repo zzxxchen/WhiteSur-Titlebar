@@ -62,6 +62,11 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
                 enabledKey: 'wps-enabled',
                 subtitle: '在 WPS 窗口上显示交通灯按钮。',
             },
+            {
+                title: 'RustDesk',
+                enabledKey: 'rustdesk-enabled',
+                subtitle: '在 RustDesk 窗口上显示交通灯按钮。',
+            },
         ];
 
         for (const {title, enabledKey, subtitle} of apps) {
@@ -90,7 +95,7 @@ export default class WhiteSurTitlebarPreferences extends ExtensionPreferences {
 
         const positionGroup = new Adw.PreferencesGroup({
             title: 'QQ 按钮位置',
-            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode、Eudic、飞书和 WPS 固定显示在右侧。',
+            description: '选择 QQ 窗口的交通灯按钮显示在左侧还是右侧，默认左侧。OpenCode、Eudic、飞书、WPS 和 RustDesk 固定显示在右侧。',
         });
         positionPage.add(positionGroup);
 
